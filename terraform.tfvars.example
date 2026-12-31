@@ -9,6 +9,10 @@ cloudflare_account_id = "replace-with-your-cloudflare-account-id"
 # (leave empty to skip automated Access application setup)
 cloudflare_identity_provider_id = ""
 
+# Who may sign in to the routes marked `access = true`. Use the address the
+# identity provider reports. Required once the provider ID above is set.
+access_allowed_emails = []
+
 # Routes marked `access = true` become Zero Trust Access applications (see `access.tf`).
 tunnels = {
   apps = {

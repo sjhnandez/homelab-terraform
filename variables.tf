@@ -37,3 +37,9 @@ variable "cloudflare_identity_provider_id" {
   type        = string
   default     = ""
 }
+
+variable "access_allowed_emails" {
+  description = "Email addresses allowed through Cloudflare Access (as the identity provider reports them)"
+  type        = list(string)
+  default     = []
+}

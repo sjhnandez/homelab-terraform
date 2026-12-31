@@ -32,10 +32,21 @@ resource "cloudflare_zero_trust_access_application" "admin" {
 
   policies = [
     {
-      name       = "Allow Cloudflare Account Members"
+      name       = "Allow listed email addresses"
       decision   = "allow"
       precedence = 1
+
+      # Any one of these addresses ...
       include = [
+        for address in var.access_allowed_emails : {
+          email = {
+            email = address
+          }
+        }
+      ]
+
+      # ... signed in through the configured identity provider.
+      require = [
         {
           login_method = {
             id = var.cloudflare_identity_provider_id
@@ -44,6 +55,13 @@ resource "cloudflare_zero_trust_access_application" "admin" {
       ]
     }
   ]
+
+  lifecycle {
+    precondition {
+      condition     = length(var.access_allowed_emails) > 0
+      error_message = "Add at least one address to access_allowed_emails, otherwise nobody can sign in."
+    }
+  }
 }
 
 # Output: Access application information

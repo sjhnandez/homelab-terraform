@@ -18,19 +18,19 @@ When `cloudflare_identity_provider_id` is set, Terraform creates **one Access ap
 
 | Application | Domain | Policy |
 |-------------|--------|--------|
-| media-app-1 | `media-app-1.example.com` | Allow Cloudflare Account Members |
-| media-app-2 | `media-app-2.example.com` | Allow Cloudflare Account Members |
-| media-app-3 | `media-app-3.example.com` | Allow Cloudflare Account Members |
-| media-app-4 | `media-app-4.example.com` | Allow Cloudflare Account Members |
-| media-app-5 | `media-app-5.example.com` | Allow Cloudflare Account Members |
-| homarr | `homarr.example.com` | Allow Cloudflare Account Members |
+| media-app-1 | `media-app-1.example.com` | Allow listed email addresses |
+| media-app-2 | `media-app-2.example.com` | Allow listed email addresses |
+| media-app-3 | `media-app-3.example.com` | Allow listed email addresses |
+| media-app-4 | `media-app-4.example.com` | Allow listed email addresses |
+| media-app-5 | `media-app-5.example.com` | Allow listed email addresses |
+| homarr | `homarr.example.com` | Allow listed email addresses |
 
 Each application is configured as:
 
 - **Type**: self-hosted
 - **Session duration**: 24 hours
 - **Auto redirect**: enabled - visitors go straight to your identity provider's login instead of the Access launcher
-- **Policy**: an inline `allow` policy that includes anyone who authenticates through your identity provider (`login_method`)
+- **Policy**: an inline `allow` policy that includes only the addresses in `access_allowed_emails` and requires them to sign in through your identity provider (`login_method`)
 
 > **v5 note**: With provider v5, the policy is defined inline inside the `cloudflare_zero_trust_access_application` resource. There is no separate policy resource to manage.
 
@@ -48,13 +48,16 @@ If `cloudflare_identity_provider_id` is left empty (the default), no Access reso
 4. Choose a provider (Google, Microsoft Azure AD, GitHub, or One-time PIN)
 5. Once active, copy the **identity provider ID** (e.g. `google-oauth2` or a numeric ID like `507f1f77bcf86cd799439011`)
 
-### Step 2: Set the Identity Provider ID
+### Step 2: Set the Identity Provider ID and Who May Sign In
 
 Edit your `terraform.tfvars`:
 
 ```hcl
 cloudflare_identity_provider_id = "google-oauth2"  # Or your provider ID
+access_allowed_emails           = ["you@example.com"]
 ```
+
+Use the address the identity provider reports, or you lock yourself out: after a first sign-in, **My team → Users** in the Zero Trust dashboard shows it. Terraform refuses to apply an empty list.
 
 ### Step 3: Apply
 
