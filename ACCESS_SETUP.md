@@ -4,7 +4,7 @@ This guide explains how to enable centralized authentication for admin services 
 
 ## Overview
 
-- **Protected Services** (require login): media-app-1, media-app-2, media-app-3, media-app-4, media-app-5, homarr
+- **Protected Services** (require login): media-app-1, media-app-2, media-app-3, media-app-4, media-app-5
 - **Open Services** (no login): jellyfin, media-app-6, join/media-app-7
 - **Authentication**: Cloudflare Access with OAuth (Google, Microsoft, GitHub, etc.) or email-based
 - **Setup Time**: ~5-10 minutes
@@ -68,7 +68,6 @@ Do the same for:
 - `media-app-3.example.com`
 - `media-app-4.example.com`
 - `media-app-5.example.com`
-- `homarr.example.com`
 
 ### Important: Skip These (Keep Open)
 
@@ -95,7 +94,6 @@ https://media-app-2.example.com  → Should require login
 https://media-app-3.example.com  → Should require login
 https://media-app-4.example.com  → Should require login
 https://media-app-5.example.com  → Should require login
-https://homarr.example.com       → Should require login
 https://jellyfin.example.com     → Should load immediately (no login)
 ```
 
@@ -196,7 +194,6 @@ To remove authentication and make services public:
 | media-app-3 | Indexer manager | ✅ Yes - admin only |
 | media-app-4 | Usenet downloader | ✅ Yes - admin only |
 | media-app-5 | Subtitle manager | ✅ Yes - admin only |
-| Homarr | Dashboard/Portal | ✅ Yes - admin only |
 | Jellyfin | Media player | ❌ No - user-facing |
 | media-app-6 | Request manager | ❌ No - public invites |
 | media-app-7 (join) | Invite portal | ❌ No - public signup |

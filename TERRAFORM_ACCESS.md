@@ -6,7 +6,7 @@ This guide explains how to protect admin services with Cloudflare Zero Trust Acc
 
 ## Overview
 
-- **Protected Services** (require login): media-app-1, media-app-2, media-app-3, media-app-4, media-app-5, homarr
+- **Protected Services** (require login): media-app-1, media-app-2, media-app-3, media-app-4, media-app-5
 - **Open Services** (no login): jellyfin, media-app-6, join/media-app-7
 - **Authentication**: Cloudflare Access with an OAuth identity provider (Google, Microsoft, GitHub, etc.)
 - **Session duration**: 24 hours
@@ -23,7 +23,6 @@ When `cloudflare_identity_provider_id` is set, Terraform creates **one Access ap
 | media-app-3 | `media-app-3.example.com` | Allow listed email addresses |
 | media-app-4 | `media-app-4.example.com` | Allow listed email addresses |
 | media-app-5 | `media-app-5.example.com` | Allow listed email addresses |
-| homarr | `homarr.example.com` | Allow listed email addresses |
 
 Each application is configured as:
 

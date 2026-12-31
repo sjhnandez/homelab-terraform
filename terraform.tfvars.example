@@ -32,6 +32,15 @@ tunnels = {
         service  = "http://apps-profile:80"
       },
       {
+        # The bare domain and www: forwarded to the profile by its nginx config
+        hostname = "example.com"
+        service  = "http://apps-profile:80"
+      },
+      {
+        hostname = "www.example.com"
+        service  = "http://apps-profile:80"
+      },
+      {
         hostname = "lab.example.com"
         service  = "http://lab-api:8000"
       }
@@ -73,11 +82,6 @@ tunnels = {
       {
         hostname = "request.example.com"
         service  = "http://jellyseerr:5055"
-      },
-      {
-        hostname = "homarr.example.com"
-        service  = "http://homarr:7575"
-        access   = true
       },
       {
         hostname = "bazarr.example.com"
