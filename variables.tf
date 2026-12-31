@@ -43,3 +43,9 @@ variable "access_allowed_emails" {
   type        = list(string)
   default     = []
 }
+
+variable "no_mail_domains" {
+  description = "Domains that never send mail (each gets a DMARC record that rejects forged mail)"
+  type        = list(string)
+  default     = []
+}

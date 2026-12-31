@@ -13,6 +13,10 @@ cloudflare_identity_provider_id = ""
 # identity provider reports. Required once the provider ID above is set.
 access_allowed_emails = []
 
+# Domains that never send mail, e.g. ["example.com"]: mail claiming to come from
+# them gets rejected (see `mail.tf`). Remove a domain here before sending from it.
+no_mail_domains = []
+
 # Routes marked `access = true` become Zero Trust Access applications (see `access.tf`).
 tunnels = {
   apps = {

@@ -173,6 +173,7 @@ terraform refresh
 | `main.tf` | Provider configuration |
 | `variables.tf` | Input variables |
 | `tunnels.tf` | Tunnel and DNS resources |
+| `mail.tf` | DMARC records for domains that never send mail |
 | `outputs.tf` | Outputs (tunnel tokens and info) |
 | `terraform.tfvars` | Configuration (credentials, tunnels) |
 | `.gitignore` | Protects secrets and state |
